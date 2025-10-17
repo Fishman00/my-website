@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KONGWO科学正念压力自评量表</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        fieldset {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        legend {
+            font-weight: bold;
+            padding: 0 10px;
+            color: #2c3e50;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        input[type="tel"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-height: 80px;
+        }
+        .checkbox-group, .radio-group {
+            margin: 5px 0;
+        }
+        .checkbox-group label, .radio-group label {
+            display: inline;
+            margin-left: 5px;
+        }
+        .rating-scale {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+        }
+        .rating-item {
+            text-align: center;
+            width: 100%;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            margin: 20px auto;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .required:after {
+            content: " *";
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>KONGWO科学正念压力自评量表</h1>
+    
+    <form action="/submit" method="post">
+        <!-- 第一部分：基本信息 -->
+        <fieldset>
+            <legend>基本信息</legend>
+            
+            <label for="age" class="required">年龄：</label>
+            <input type="number" id="age" name="age" min="18" max="100" required>
+            
+            <label for="occupation" class="required">职业：</label>
+            <input type="text" id="occupation" name="occupation" placeholder="请输入您的职业" required>
+            
+            <label for="date" class="required">填写日期：</label>
+            <input type="date" id="date" name="date" required>
+            
+            <label for="contact" class="required">联系电话：</label>
+            <input type="tel" id="contact" name="contact" placeholder="请输入您的电话" pattern="[0-9]{3}-[0-9]{4}-[0-9]{4}" required>
+            <small>格式：123-4567-8910</small>
+            
+            <label for="email">电子邮箱（选填）：</label>
+            <input type="email" id="email" name="email" placeholder="example@example.com">
+        </fieldset>
+
+        <!-- 第二部分：压力源识别 -->
+        <fieldset>
+            <legend>第二部分：压力源识别（可多选）</legend>
+            <p>请勾选近期困扰您的主要压力来源：</p>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="stress1" name="stress_source" value="工作强度与时长">
+                <label for="stress1">工作强度与时长</label>
+            </div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="stress2" name="stress_source" value="业绩目标/KPI压力">
+                <label for="stress2">业绩目标/KPI压力</label>
+            </div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="stress3" name="stress_source" value="团队管理或人际冲突">
+                <label for="stress3">团队管理或人际冲突</label>
+            </div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="stress4" name="stress_source" value="经济或财务问题">
+                <label for="stress4">经济或财务问题</label>
+            </div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="stress5" name="stress_source" value="家庭或亲密关系">
+                <label for="stress5">家庭或亲密关系</label>
+            </div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="stress6" name="stress_source" value="健康问题（自身或家人）">
+                <label for="stress6">健康问题（自身或家人）</label>
+            </div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="stress7" name="stress_source" value="未来不确定性">
+                <label for="stress7">未来不确定性</label>
+            </div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="stress8" name="stress_source" value="其他">
+                <label for="stress8">其他</label>
+            </div>
+            
+            <label for="other_stress">其他压力来源说明：</label>
+            <textarea id="other_stress" name="other_stress" rows="3"></textarea>
+        </fieldset>
+
+        <!-- 第三部分：压力反应评估 -->
+        <fieldset>
+            <legend>第三部分：压力反应评估</legend>
+            <p>请根据以下描述与您的吻合程度打分：</p>
+            <p>1=从未发生；2=很少发生；3=有时发生；4=经常发生；5=总是发生</p>
+            
+            <div class="question">
+                <label>1. 睡眠不规律或入睡困难</label>
+                <div class="rating-scale">
+                    <div class="rating-item">
+                        <input type="radio" id="sleep1" name="sleep_quality" value="1">
+                        <label for="sleep1">1分</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="sleep2" name="sleep_quality" value="2">
+                        <label for="sleep2">2分</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="sleep3" name="sleep_quality" value="3">
+                        <label for="sleep3">3分</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="sleep4" name="sleep_quality" value="4">
+                        <label for="sleep4">4分</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="sleep5" name="sleep_quality" value="5">
+                        <label for="sleep5">5分</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 可以继续添加更多评估问题 -->
+            <div class="question">
+                <label>2. 食欲不好，饮食不规律</label>
+                <div class="rating-scale">
+                    <div class="rating-item">
+                        <input type="radio" id="appetite1" name="appetite" value="1">
+                        <label for="appetite1">1分</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="appetite2" name="appetite" value="2">
+                        <label for="appetite2">2分</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="appetite3" name="appetite" value="3">
+                        <label for="appetite3">3分</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="appetite4" name="appetite" value="4">
+                        <label for="appetite4">4分</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="appetite5" name="appetite" value="5">
+                        <label for="appetite5">5分</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <label>3. 容易烦恼和激动</label>
+                <div class="rating-scale">
+                    <div class="rating-item">
+                        <input type="radio" id="irritability1" name="irritability" value="1">
+                        <label for="irritability1">1分</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="irritability2" name="irritability" value="2">
+                        <label for="irritability2">2分</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="irritability3" name="irritability" value="3">
+                        <label for="irritability3">3分</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="irritability4" name="irritability" value="4">
+                        <label for="irritability4">4分</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="irritability5" name="irritability" value="5">
+                        <label for="irritability5">5分</label>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <button type="submit">提交问卷</button>
+    </form>
+</body>
+</html>
